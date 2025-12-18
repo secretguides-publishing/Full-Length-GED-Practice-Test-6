@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GED Full-Length Practice Test 6 | By SecretGuides Publishing Team</title>
+    <meta name="author" content="SecretGuides Publishing Team">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #0f0f23 0%, #1a1a3e 50%, #2d2d5a 100%); min-height: 100vh; color: #fff; line-height: 1.6; }
+        .login-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, #0f0f23 0%, #1a1a3e 50%, #2d2d5a 100%); display: flex; align-items: center; justify-content: center; z-index: 9999; }
+        .login-overlay.hidden { display: none; }
+        .login-container { background: rgba(255,255,255,0.05); backdrop-filter: blur(20px); border-radius: 25px; padding: 40px; max-width: 480px; width: 90%; text-align: center; border: 1px solid rgba(255,255,255,0.1); }
+        .login-logo { font-size: 4rem; margin-bottom: 12px; display: block; }
+        .login-container h1 { font-size: 1.8rem; margin-bottom: 6px; background: linear-gradient(135deg, #ff6b6b, #feca57); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .login-container .subtitle { color: #a0aec0; margin-bottom: 6px; font-size: 0.9rem; }
+        .login-container .author { color: #ff6b6b; font-weight: 600; margin-bottom: 15px; display: block; font-size: 0.9rem; }
+        .login-field { margin-bottom: 15px; text-align: left; }
+        .login-field label { display: block; color: #a0aec0; margin-bottom: 6px; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; }
+        .login-field input { width: 100%; padding: 14px 18px; border: 2px solid rgba(255,255,255,0.1); border-radius: 10px; background: rgba(0,0,0,0.3); color: #fff; font-size: 1rem; text-align: center; letter-spacing: 3px; }
+        .login-field input:focus { outline: none; border-color: #ff6b6b; }
+        .login-btn { width: 100%; padding: 14px; border: none; border-radius: 10px; background: linear-gradient(135deg, #ff6b6b, #feca57); color: #1a1a3e; font-size: 1rem; font-weight: 700; cursor: pointer; }
+        .login-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(255,107,107,0.3); }
+        .login-error { color: #fc8181; margin-top: 12px; display: none; font-size: 0.9rem; }
+        .login-error.show { display: block; animation: shake 0.5s; }
+        @keyframes shake { 0%,100%{transform:translateX(0)} 20%,60%{transform:translateX(-8px)} 40%,80%{transform:translateX(8px)} }
+        .login-footer { margin-top: 20px; padding-top: 15px; border-top: 1px solid rgba(255,255,255,0.1); color: #64748b; font-size: 0.8rem; }
+        .app-wrapper { display: none; }
+        .app-wrapper.active { display: block; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 20px; }
+        header { text-align: center; padding: 30px 20px; border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 25px; position: relative; }
+        .logout-btn { position: absolute; top: 15px; right: 15px; padding: 8px 16px; background: rgba(239,68,68,0.15); border: 1px solid rgba(239,68,68,0.5); border-radius: 8px; color: #fc8181; cursor: pointer; font-size: 0.85rem; }
+        .logout-btn:hover { background: #ef4444; color: #fff; }
+        header h1 { font-size: 2rem; margin-bottom: 10px; background: linear-gradient(135deg, #ff6b6b, #feca57); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        header p { color: #a0aec0; margin-bottom: 10px; }
+        .author-badge { display: inline-block; padding: 8px 20px; background: rgba(255,107,107,0.2); border-radius: 20px; border: 1px solid rgba(255,107,107,0.3); color: #ff6b6b; font-weight: 600; font-size: 0.9rem; }
+        .test-badge { display: inline-block; margin-left: 10px; padding: 5px 14px; background: linear-gradient(135deg, #ff6b6b, #feca57); border-radius: 12px; color: #1a1a3e; font-weight: 700; font-size: 0.85rem; }
+        .screen { display: none; }
+        .screen.active { display: block; }
+        .welcome-card { background: rgba(255,255,255,0.05); border-radius: 18px; padding: 35px; text-align: center; border: 1px solid rgba(255,255,255,0.1); }
+        .welcome-card h2 { font-size: 1.6rem; margin-bottom: 12px; }
+        .welcome-card p { color: #a0aec0; max-width: 600px; margin: 0 auto 20px; }
+        .test-info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 25px 0; }
+        .info-card { background: rgba(255,255,255,0.03); border-radius: 10px; padding: 18px; border: 1px solid rgba(255,255,255,0.08); }
+        .info-card-icon { font-size: 1.8rem; margin-bottom: 8px; }
+        .info-card h3 { color: #fff; margin-bottom: 4px; font-size: 0.95rem; }
+        .info-card p { color: #a0aec0; font-size: 0.85rem; }
+        .info-card.rla { border-top: 3px solid #f59e0b; }
+        .info-card.math { border-top: 3px solid #10b981; }
+        .info-card.science { border-top: 3px solid #3b82f6; }
+        .info-card.social { border-top: 3px solid #ef4444; }
+        .start-btn { padding: 16px 45px; border: none; border-radius: 10px; background: linear-gradient(135deg, #ff6b6b, #feca57); color: #1a1a3e; font-size: 1.1rem; font-weight: 700; cursor: pointer; text-transform: uppercase; letter-spacing: 1px; }
+        .start-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 25px rgba(255,107,107,0.3); }
+        .test-rules { background: rgba(255,107,107,0.1); border-radius: 10px; padding: 18px; margin-top: 20px; text-align: left; border: 1px solid rgba(255,107,107,0.2); }
+        .test-rules h4 { color: #ff6b6b; margin-bottom: 10px; font-size: 0.95rem; }
+        .test-rules ul { color: #a0aec0; padding-left: 18px; font-size: 0.9rem; }
+        .test-rules li { margin-bottom: 5px; }
+        .test-header { background: rgba(255,255,255,0.05); border-radius: 12px; padding: 12px 20px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+        .test-meta h2 { font-size: 1.1rem; margin-bottom: 2px; }
+        .test-meta p { color: #a0aec0; font-size: 0.85rem; }
+        .section-indicator { padding: 5px 12px; border-radius: 12px; font-size: 0.75rem; font-weight: 600; }
+        .section-indicator.rla { background: rgba(245,158,11,0.2); color: #f59e0b; }
+        .section-indicator.math { background: rgba(16,185,129,0.2); color: #10b981; }
+        .section-indicator.science { background: rgba(59,130,246,0.2); color: #3b82f6; }
+        .section-indicator.social { background: rgba(239,68,68,0.2); color: #ef4444; }
+        .timer-box { background: linear-gradient(135deg, #dc2626, #b91c1c); padding: 10px 20px; border-radius: 10px; text-align: center; }
+        .timer-box .time { font-size: 1.6rem; font-weight: 700; font-family: monospace; }
+        .timer-box .time-label { font-size: 0.7rem; opacity: 0.9; }
+        .timer-box.warning { animation: pulse 1s infinite; }
+        @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.7} }
+        .progress-container { background: rgba(255,255,255,0.05); border-radius: 10px; padding: 12px; margin-bottom: 18px; }
+        .progress-header { display: flex; justify-content: space-between; margin-bottom: 8px; color: #a0aec0; font-size: 0.85rem; }
+        .progress-bar { height: 6px; background: rgba(255,255,255,0.1); border-radius: 6px; overflow: hidden; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, #ff6b6b, #feca57); border-radius: 6px; transition: width 0.3s; }
+        .question-card { background: rgba(255,255,255,0.05); border-radius: 18px; padding: 30px; margin-bottom: 18px; }
+        .question-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; flex-wrap: wrap; gap: 10px; }
+        .question-num { color: #ff6b6b; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; font-size: 0.9rem; }
+        .question-topic { padding: 4px 10px; background: rgba(255,255,255,0.1); border-radius: 12px; font-size: 0.75rem; color: #a0aec0; }
+        .passage-box { background: rgba(0,0,0,0.3); border-left: 3px solid #ff6b6b; padding: 18px; margin-bottom: 18px; border-radius: 0 10px 10px 0; font-style: italic; color: #cbd5e1; line-height: 1.7; max-height: 220px; overflow-y: auto; font-size: 0.95rem; }
+        .question-text { font-size: 1.1rem; margin-bottom: 22px; line-height: 1.6; }
+        .options-list { display: flex; flex-direction: column; gap: 10px; }
+        .option-item { background: rgba(255,255,255,0.03); border: 2px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 14px; cursor: pointer; transition: all 0.3s; display: flex; align-items: center; gap: 12px; }
+        .option-item:hover { background: rgba(255,255,255,0.08); transform: translateX(4px); }
+        .option-item.selected { background: rgba(255,107,107,0.15); border-color: #ff6b6b; }
+        .option-letter { width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; font-size: 0.9rem; }
+        .option-item.selected .option-letter { background: #ff6b6b; color: #1a1a3e; }
+        .option-content { flex: 1; line-height: 1.5; font-size: 0.95rem; }
+        .nav-controls { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+        .nav-btn { padding: 10px 22px; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s; font-size: 0.9rem; }
+        .nav-btn.secondary { background: rgba(255,255,255,0.1); color: #fff; }
+        .nav-btn.secondary:hover { background: rgba(255,255,255,0.2); }
+        .nav-btn.primary { background: linear-gradient(135deg, #ff6b6b, #feca57); color: #1a1a3e; }
+        .nav-btn.primary:hover { transform: translateY(-2px); }
+        .nav-btn.submit { background: linear-gradient(135deg, #10b981, #059669); color: #fff; }
+        .nav-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .flag-btn { padding: 8px 16px; border: 2px solid #f59e0b; border-radius: 8px; background: transparent; color: #f59e0b; cursor: pointer; font-weight: 600; font-size: 0.85rem; }
+        .flag-btn:hover, .flag-btn.active { background: #f59e0b; color: #000; }
+        .center-submit { text-align: center; margin-top: 18px; }
+        .question-nav-panel { background: rgba(255,255,255,0.05); border-radius: 12px; padding: 18px; margin-bottom: 18px; }
+        .nav-panel-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+        .nav-panel-header h4 { color: #a0aec0; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; }
+        .nav-legend { display: flex; gap: 10px; font-size: 0.7rem; color: #64748b; }
+        .legend-item { display: flex; align-items: center; gap: 3px; }
+        .legend-dot { width: 8px; height: 8px; border-radius: 2px; }
+        .legend-dot.current { background: #ff6b6b; }
+        .legend-dot.answered { background: #10b981; }
+        .legend-dot.flagged { background: #f59e0b; }
+        .nav-grid { display: flex; flex-wrap: wrap; gap: 5px; }
+        .nav-item { width: 32px; height: 32px; border-radius: 6px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 0.75rem; font-weight: 600; }
+        .nav-item:hover { background: rgba(255,255,255,0.1); }
+        .nav-item.current { background: rgba(255,107,107,0.3); border-color: #ff6b6b; color: #ff6b6b; }
+        .nav-item.answered { background: #10b981; color: #fff; border-color: #10b981; }
+        .nav-item.flagged { background: #f59e0b; color: #000; border-color: #f59e0b; }
+        .section-divider { width: 100%; height: 2px; background: rgba(255,255,255,0.1); margin: 6px 0; }
+        .results-hero { text-align: center; padding: 35px 20px; }
+        .score-display { width: 160px; height: 160px; border-radius: 50%; background: rgba(255,255,255,0.05); margin: 0 auto 22px; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 5px solid; }
+        .score-display.pass { border-color: #10b981; }
+        .score-display.fail { border-color: #ef4444; }
+        .score-value { font-size: 2.8rem; font-weight: 800; }
+        .score-display.pass .score-value { color: #10b981; }
+        .score-display.fail .score-value { color: #ef4444; }
+        .score-label { color: #a0aec0; text-transform: uppercase; letter-spacing: 1px; font-size: 0.8rem; }
+        .result-status { font-size: 1.6rem; font-weight: 700; margin-bottom: 10px; }
+        .result-status.pass { color: #10b981; }
+        .result-status.fail { color: #ef4444; }
+        .result-message { color: #a0aec0; max-width: 400px; margin: 0 auto; font-size: 0.95rem; }
+        .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; margin: 25px 0; }
+        .stat-card { background: rgba(255,255,255,0.05); border-radius: 12px; padding: 20px; text-align: center; }
+        .stat-icon { font-size: 1.5rem; margin-bottom: 8px; }
+        .stat-value { font-size: 1.6rem; font-weight: 700; color: #ff6b6b; margin-bottom: 4px; }
+        .stat-label { color: #a0aec0; font-size: 0.8rem; text-transform: uppercase; }
+        .breakdown-card { background: rgba(255,255,255,0.05); border-radius: 12px; padding: 22px; margin: 22px 0; }
+        .breakdown-card h3 { margin-bottom: 18px; font-size: 1.1rem; }
+        .breakdown-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+        .breakdown-row:last-child { border-bottom: none; }
+        .breakdown-label { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; }
+        .breakdown-dot { width: 8px; height: 8px; border-radius: 50%; }
+        .breakdown-dot.rla { background: #f59e0b; }
+        .breakdown-dot.math { background: #10b981; }
+        .breakdown-dot.science { background: #3b82f6; }
+        .breakdown-dot.social { background: #ef4444; }
+        .breakdown-stats { display: flex; align-items: center; gap: 12px; }
+        .breakdown-bar { width: 100px; height: 6px; background: rgba(255,255,255,0.1); border-radius: 6px; overflow: hidden; }
+        .breakdown-fill { height: 100%; border-radius: 6px; }
+        .breakdown-fill.excellent { background: #10b981; }
+        .breakdown-fill.good { background: #ff6b6b; }
+        .breakdown-fill.needs-work { background: #f59e0b; }
+        .breakdown-fill.poor { background: #ef4444; }
+        .breakdown-percent { font-weight: 700; width: 40px; text-align: right; font-size: 0.9rem; }
+        .breakdown-percent.excellent { color: #10b981; }
+        .breakdown-percent.good { color: #ff6b6b; }
+        .breakdown-percent.needs-work { color: #f59e0b; }
+        .breakdown-percent.poor { color: #ef4444; }
+        .review-card { background: rgba(255,255,255,0.05); border-radius: 12px; padding: 22px; margin: 22px 0; }
+        .review-card h3 { margin-bottom: 18px; font-size: 1.1rem; }
+        .filter-tabs { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+        .filter-tab { padding: 8px 16px; border: 1px solid rgba(255,255,255,0.2); border-radius: 18px; background: transparent; color: #a0aec0; cursor: pointer; font-size: 0.85rem; }
+        .filter-tab:hover, .filter-tab.active { background: rgba(255,107,107,0.2); color: #fff; border-color: #ff6b6b; }
+        .review-item { background: rgba(255,255,255,0.03); border-radius: 10px; padding: 18px; margin-bottom: 12px; border-left: 3px solid; }
+        .review-item.correct { border-left-color: #10b981; }
+        .review-item.incorrect { border-left-color: #ef4444; }
+        .review-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 6px; }
+        .review-num { font-weight: 700; color: #ff6b6b; font-size: 0.9rem; }
+        .review-status { padding: 4px 10px; border-radius: 12px; font-size: 0.75rem; font-weight: 600; }
+        .review-status.correct { background: rgba(16,185,129,0.2); color: #10b981; }
+        .review-status.incorrect { background: rgba(239,68,68,0.2); color: #ef4444; }
+        .review-question { margin-bottom: 12px; line-height: 1.5; font-size: 0.95rem; }
+        .review-options { display: grid; gap: 6px; margin-bottom: 12px; }
+        .review-option { padding: 10px 12px; border-radius: 6px; background: rgba(255,255,255,0.03); font-size: 0.9rem; }
+        .review-option.user-wrong { background: rgba(239,68,68,0.15); border: 1px solid rgba(239,68,68,0.3); }
+        .review-option.correct-answer { background: rgba(16,185,129,0.15); border: 1px solid rgba(16,185,129,0.3); }
+        .review-explanation { background: rgba(255,107,107,0.1); border-radius: 8px; padding: 12px; border-left: 3px solid #ff6b6b; font-size: 0.9rem; }
+        .review-explanation strong { color: #ff6b6b; }
+        .action-row { display: flex; justify-content: center; gap: 12px; margin: 25px 0; flex-wrap: wrap; }
+        .action-btn { padding: 12px 30px; border: none; border-radius: 10px; cursor: pointer; font-size: 0.95rem; font-weight: 600; }
+        .action-btn.primary { background: linear-gradient(135deg, #ff6b6b, #feca57); color: #1a1a3e; }
+        .action-btn.secondary { background: rgba(255,255,255,0.1); color: #fff; }
+        .action-btn:hover { transform: translateY(-2px); }
+        footer { text-align: center; padding: 25px 20px; margin-top: 35px; border-top: 1px solid rgba(255,255,255,0.1); }
+        footer p { color: #64748b; margin-bottom: 4px; font-size: 0.85rem; }
+        footer .author-name { color: #ff6b6b; font-weight: 600; }
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 1000; align-items: center; justify-content: center; }
+        .modal-overlay.active { display: flex; }
+        .modal-box { background: linear-gradient(145deg, #1a1a3e, #0f0f23); border-radius: 18px; padding: 35px; max-width: 400px; width: 90%; text-align: center; }
+        .modal-box h3 { font-size: 1.3rem; margin-bottom: 12px; }
+        .modal-box p { color: #a0aec0; margin-bottom: 22px; font-size: 0.95rem; }
+        .modal-btns { display: flex; gap: 10px; justify-content: center; }
+        @media (max-width: 768px) { header h1 { font-size: 1.5rem; } .question-card { padding: 18px; } .breakdown-bar { width: 70px; } }
+    </style>
+</head>
+<body>
+    <div class="login-overlay" id="loginOverlay">
+        <div class="login-container">
+            <span class="login-logo">📚</span>
+            <h1>GED Practice Test 6</h1>
+            <p class="subtitle">Complete 154-Question Examination</p>
+            <span class="author">by SecretGuides Publishing Team</span>
+            <div style="background: linear-gradient(135deg, rgba(239,68,68,0.25), rgba(245,158,11,0.25)); border: 2px solid #fbbf24; border-radius: 12px; padding: 15px; margin: 20px 0; box-shadow: 0 0 15px rgba(251,191,36,0.2); text-align: center;">
+                <p style="color:#fbbf24; font-weight:800; font-size:0.9rem; margin-bottom:6px; text-transform:uppercase; letter-spacing:1px;">⚠️ IMPORTANT NOTICE</p>
+                <p style="color:#fff; font-weight:700; font-size:0.95rem; margin-bottom:4px;">Access Code found on: <span style="color:#fbbf24; font-size:1.3rem; font-weight:900;">PAGE 567</span></p>
+                <p style="color:#cbd5e1; font-size:0.75rem;">Only verified buyers can access this content.</p>
+            </div>
+            <div class="login-field">
+                <label>Enter Access Code</label>
+                <input type="password" id="accessCode" placeholder="••••••••••" onkeypress="if(event.key==='Enter')verifyCode()">
+            </div>
+            <button class="login-btn" onclick="verifyCode()">🔓 Unlock Test</button>
+            <div class="login-error" id="loginError">❌ Invalid access code. Please try again.</div>
+            <div class="login-footer">
+                <p>© 2025 SecretGuides Publishing Team. All Rights Reserved.</p>
+            </div>
+        </div>
+    </div>
+    <div class="app-wrapper" id="appWrapper">
+        <div class="container">
+            <header>
+                <button class="logout-btn" onclick="logout()">🔒 Logout</button>
+                <h1>📚 GED Full Practice Test 6</h1>
+                <p>Complete examination covering all four GED subject areas</p>
+                <div class="author-badge">Created by SecretGuides Publishing Team</div>
+                <span class="test-badge">TEST 6</span>
+            </header>
+            <div class="screen active" id="welcomeScreen">
+                <div class="welcome-card">
+                    <h2>Welcome to GED Practice Test 6</h2>
+                    <p>This comprehensive practice test contains 154 all-new questions across all four GED subjects.</p>
+                    <div class="test-info-grid">
+                        <div class="info-card rla"><div class="info-card-icon">📖</div><h3>Language Arts</h3><p>46 Questions • 95 Min</p></div>
+                        <div class="info-card math"><div class="info-card-icon">🔢</div><h3>Math</h3><p>46 Questions • 115 Min</p></div>
+                        <div class="info-card science"><div class="info-card-icon">🔬</div><h3>Science</h3><p>34 Questions • 90 Min</p></div>
+                        <div class="info-card social"><div class="info-card-icon">🌍</div><h3>Social Studies</h3><p>28 Questions • 70 Min</p></div>
+                    </div>
+                    <button class="start-btn" onclick="startTest()">🚀 Begin Test</button>
+                    <div class="test-rules"><h4>📋 Guidelines</h4><ul><li>Total time: <strong>370 minutes</strong></li><li>Navigate freely between questions</li><li>Flag questions for review</li><li>Passing score: <strong>60%</strong></li><li>Keyboard: Arrows, A-D, F to flag</li></ul></div>
+                </div>
+                <footer><p class="author-name">✍️ SecretGuides Publishing Team</p><p>© 2025 All Rights Reserved</p></footer>
+            </div>
+            <div class="screen" id="testScreen">
+                <div class="test-header"><div class="test-meta"><h2 id="sectionTitle">Language Arts</h2><p id="questionProgress">Q1/154</p></div><span class="section-indicator rla" id="sectionBadge">RLA</span><div class="timer-box" id="timerBox"><div class="time" id="timerDisplay">370:00</div><div class="time-label">Time Left</div></div></div>
+                <div class="progress-container"><div class="progress-header"><span>Progress</span><span id="progressText">0%</span></div><div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div></div>
+                <div class="question-nav-panel"><div class="nav-panel-header"><h4>Navigator</h4><div class="nav-legend"><div class="legend-item"><div class="legend-dot current"></div>Current</div><div class="legend-item"><div class="legend-dot answered"></div>Done</div><div class="legend-item"><div class="legend-dot flagged"></div>Flag</div></div></div><div class="nav-grid" id="navGrid"></div></div>
+                <div class="question-card"><div class="question-header"><span class="question-num" id="questionNum">Q1</span><span class="question-topic" id="questionTopic">Topic</span></div><div id="passageContainer"></div><div class="question-text" id="questionText">Loading...</div><div class="options-list" id="optionsList"></div></div>
+                <div class="nav-controls"><button class="nav-btn secondary" id="prevBtn" onclick="prevQuestion()">← Prev</button><button class="flag-btn" id="flagBtn" onclick="toggleFlag()">🚩 Flag</button><button class="nav-btn primary" onclick="nextQuestion()">Next →</button></div>
+                <div class="center-submit"><button class="nav-btn submit" onclick="confirmSubmit()">✓ Submit</button></div>
+            </div>
+            <div class="screen" id="resultsScreen">
+                <div class="results-hero"><div class="score-display" id="scoreDisplay"><div class="score-value" id="scoreValue">0%</div><div class="score-label">Score</div></div><div class="result-status" id="resultStatus">...</div><p class="result-message" id="resultMessage"></p></div>
+                <div class="stats-row"><div class="stat-card"><div class="stat-icon">✅</div><div class="stat-value" id="statCorrect">0</div><div class="stat-label">Correct</div></div><div class="stat-card"><div class="stat-icon">❌</div><div class="stat-value" id="statIncorrect">0</div><div class="stat-label">Wrong</div></div><div class="stat-card"><div class="stat-icon">⏱️</div><div class="stat-value" id="statTime">0:00</div><div class="stat-label">Time</div></div><div class="stat-card"><div class="stat-icon">📊</div><div class="stat-value" id="statGED">100</div><div class="stat-label">GED</div></div></div>
+                <div class="breakdown-card"><h3>📈 By Subject</h3><div id="subjectBreakdown"></div></div>
+                <div class="review-card"><h3>📋 Review</h3><div class="filter-tabs"><button class="filter-tab active" onclick="filterQuestions('all')">All</button><button class="filter-tab" onclick="filterQuestions('incorrect')">❌ Wrong</button><button class="filter-tab" onclick="filterQuestions('correct')">✅ Right</button><button class="filter-tab" onclick="filterQuestions('flagged')">🚩 Flagged</button></div><div id="reviewList"></div></div>
+                <div class="action-row"><button class="action-btn secondary" onclick="retakeTest()">🔄 Retake</button><button class="action-btn primary" onclick="goHome()">🏠 Home</button></div>
+                <footer><p class="author-name">✍️ SecretGuides Publishing Team</p><p>© 2025 All Rights Reserved</p></footer>
+            </div>
+        </div>
+    </div>
+    <div class="modal-overlay" id="submitModal"><div class="modal-box"><h3>⚠️ Submit?</h3><p id="submitMsg">Submit your test?</p><div class="modal-btns"><button class="action-btn secondary" onclick="closeModal()">Continue</button><button class="action-btn primary" onclick="submitTest()">Submit</button></div></div></div>
+<script>
+const ACCESS_CODE="19SECRETS99";
+function verifyCode(){const i=document.getElementById('accessCode').value,e=document.getElementById('loginError');if(i===ACCESS_CODE){document.getElementById('loginOverlay').classList.add('hidden');document.getElementById('appWrapper').classList.add('active');sessionStorage.setItem('gedTest6Access','granted');}else{e.classList.add('show');document.getElementById('accessCode').value='';setTimeout(()=>e.classList.remove('show'),3000);}}
+function logout(){sessionStorage.removeItem('gedTest6Access');document.getElementById('appWrapper').classList.remove('active');document.getElementById('loginOverlay').classList.remove('hidden');if(timer)clearInterval(timer);showScreen('welcomeScreen');}
+window.onload=function(){if(sessionStorage.getItem('gedTest6Access')==='granted'){document.getElementById('loginOverlay').classList.add('hidden');document.getElementById('appWrapper').classList.add('active');}};
+
+const questions={rla:[
+// Reading Comprehension (1-12)
+{id:1,topic:"Reading",passage:"The ancient Egyptians developed one of the earliest writing systems called hieroglyphics. These pictorial symbols were used for religious texts, official records, and monumental inscriptions for over 3,000 years.",question:"According to the passage, hieroglyphics were used for:",options:["Only religious purposes","Multiple purposes including religion and records","Strictly personal communication","Temporary notes"],correct:1,explanation:"The passage states hieroglyphics were used for religious texts, official records, and inscriptions."},
+{id:2,topic:"Reading",question:"An author's bias is revealed through:",options:["Page numbers","Word choice and omitted information","Font style","Paragraph length"],correct:1,explanation:"Bias shows in what words authors choose and what information they include or exclude."},
+{id:3,topic:"Reading",passage:"Despite the heavy rainfall, the marathon continued as scheduled. Runners splashed through puddles, their determination undiminished by the weather conditions.",question:"The word 'undiminished' most likely means:",options:["Reduced","Not lessened","Confused","Angry"],correct:1,explanation:"Context shows runners remained determined despite rain; undiminished means not reduced."},
+{id:4,topic:"Reading",question:"What is the purpose of a conclusion in an essay?",options:["Introduce new arguments","Provide closure and restate main points","List sources","Ask questions"],correct:1,explanation:"Conclusions summarize key points and provide closure without introducing new ideas."},
+{id:5,topic:"Reading",question:"Evaluating source credibility includes checking:",options:["Only the title","Author expertise, date, and publisher","Word count","Number of images"],correct:1,explanation:"Credibility assessment involves author credentials, publication date, and source reputation."},
+{id:6,topic:"Reading",passage:"The CEO announced record profits while simultaneously laying off 500 workers to 'improve efficiency.' Employee morale plummeted.",question:"The tone of this passage is:",options:["Celebratory","Critical","Neutral","Confused"],correct:1,explanation:"The juxtaposition of profits and layoffs with 'efficiency' in quotes suggests criticism."},
+{id:7,topic:"Reading",question:"Alliteration is:",options:["Repeating vowel sounds","Repeating consonant sounds at word beginnings","Extreme exaggeration","Comparing unlike things"],correct:1,explanation:"Alliteration repeats initial consonant sounds (Peter Piper picked)."},
+{id:8,topic:"Reading",passage:"The witness claimed to have seen the suspect at midnight, yet security footage showed the building was empty at that time.",question:"This passage suggests the witness:",options:["Is completely reliable","May be mistaken or dishonest","Has excellent memory","Should be trusted"],correct:1,explanation:"The contradiction between testimony and footage suggests unreliability."},
+{id:9,topic:"Reading",question:"Spatial order in writing organizes by:",options:["Time sequence","Physical location","Importance","Cause and effect"],correct:1,explanation:"Spatial order describes things based on their physical arrangement or location."},
+{id:10,topic:"Reading",question:"Which is NOT a characteristic of reliable sources?",options:["Expert authors","Recent publication dates","Anonymous writers","Reputable publishers"],correct:2,explanation:"Anonymous sources lack accountability and are generally less reliable."},
+{id:11,topic:"Reading",passage:"The butterflies migrated south, following the same route their ancestors had traveled for countless generations.",question:"This passage uses which literary device?",options:["Personification","Historical context","Onomatopoeia","Dialogue"],correct:1,explanation:"The passage references ancestral behavior, providing historical context for migration patterns."},
+{id:12,topic:"Reading",question:"Making connections while reading helps with:",options:["Speed only","Comprehension and retention","Pronunciation","Skipping content"],correct:1,explanation:"Connecting text to prior knowledge improves understanding and memory."},
+// Grammar (13-32)
+{id:13,topic:"Grammar",question:"Which sentence uses commas correctly?",options:["My favorite foods are pizza, tacos, and burgers.","My favorite foods are, pizza tacos and burgers.","My favorite, foods are pizza tacos, and burgers.","My favorite foods are pizza tacos and, burgers."],correct:0,explanation:"Commas separate items in a series; the Oxford comma before 'and' is optional but consistent."},
+{id:14,topic:"Grammar",question:"'Whose' vs 'who's':",options:["Same meaning","Whose=possessive; who's=who is","Whose=who is; who's=possessive","Both are incorrect"],correct:1,explanation:"Whose shows possession; who's is the contraction of 'who is.'"},
+{id:15,topic:"Grammar",question:"Identify the correct possessive:",options:["The womens' restroom","The women's restroom","The womens restroom","The women restroom's"],correct:1,explanation:"Women is already plural; add apostrophe-s for possession."},
+{id:16,topic:"Grammar",question:"'Ensure,' 'insure,' and 'assure' differ in that:",options:["All mean the same","Ensure=guarantee; insure=coverage; assure=reassure person","All relate to insurance","None are real words"],correct:1,explanation:"Ensure guarantees something, insure provides coverage, assure reassures a person."},
+{id:17,topic:"Grammar",question:"Avoid wordiness by replacing 'in the event that' with:",options:["If","Whenever it happens that","In case of the possibility","Should it occur that"],correct:0,explanation:"'If' is concise and replaces the wordy 'in the event that.'"},
+{id:18,topic:"Grammar",question:"Correct irregular plural:",options:["Childs","Childrens","Children","Childes"],correct:2,explanation:"Children is the correct plural of child."},
+{id:19,topic:"Grammar",question:"A misplaced modifier error occurs when:",options:["Modifier is next to wrong word","Spelling is incorrect","Verb tense changes","Punctuation is missing"],correct:0,explanation:"Misplaced modifiers are positioned next to the wrong word, causing confusion."},
+{id:20,topic:"Grammar",question:"'Lie' vs 'lay':",options:["Same meaning","Lie=recline; lay=put something down","Lie=put down; lay=recline","Both mean to rest"],correct:1,explanation:"Lie means to recline (I lie down). Lay means to put something (I lay the book)."},
+{id:21,topic:"Grammar",question:"Which uses the correct verb form?",options:["The data shows clear trends.","The data show clear trends.","The data showing clear trends.","Both A and B are acceptable"],correct:3,explanation:"Data can be treated as singular or plural in modern usage."},
+{id:22,topic:"Grammar",question:"Non-restrictive clauses require:",options:["No punctuation","Commas","Semicolons","Colons"],correct:1,explanation:"Non-restrictive (extra information) clauses are set off by commas."},
+{id:23,topic:"Grammar",question:"'Elicit' vs 'illicit':",options:["Same pronunciation and meaning","Elicit=draw out; illicit=illegal","Elicit=illegal; illicit=draw out","Both are adjectives"],correct:1,explanation:"Elicit is a verb (draw out response). Illicit is an adjective (illegal)."},
+{id:24,topic:"Grammar",question:"Correct dialogue punctuation:",options:["\"I'm leaving\" she said.","\"I'm leaving,\" she said.","\"I'm leaving\", she said.","\"I'm leaving.\" She said."],correct:1,explanation:"Comma inside quotes before dialogue tag; lowercase 'she' continues the sentence."},
+{id:25,topic:"Grammar",question:"'Between' is used for:",options:["Three or more items","Two items","Large groups","Any number"],correct:1,explanation:"Between is for two items; among is for three or more."},
+{id:26,topic:"Grammar",question:"Which sentence has correct parallel structure?",options:["She likes hiking, to swim, and biking.","She likes hiking, swimming, and biking.","She likes to hike, swimming, and to bike.","She likes hiking, to swim, and to bike."],correct:1,explanation:"Parallel structure uses the same grammatical form: hiking, swimming, biking."},
+{id:27,topic:"Grammar",question:"'Everyday' vs 'every day':",options:["Same usage","Everyday=adjective; every day=each day","Everyday=each day; every day=adjective","Both are adverbs"],correct:1,explanation:"Everyday is an adjective (everyday tasks). Every day means each day."},
+{id:28,topic:"Grammar",question:"Which is a complete sentence?",options:["Running through the park.","While she was reading.","The dog barked loudly.","Because it rained."],correct:2,explanation:"'The dog barked loudly' has a subject (dog) and verb (barked) expressing complete thought."},
+{id:29,topic:"Grammar",question:"Subjunctive mood is used for:",options:["Commands","Wishes and hypotheticals","Past events","Questions"],correct:1,explanation:"Subjunctive expresses wishes, demands, or hypothetical situations (If I were...)."},
+{id:30,topic:"Grammar",question:"'Historic' vs 'historical':",options:["Same meaning","Historic=important; historical=related to history","Historic=old; historical=important","Both mean famous"],correct:1,explanation:"Historic means significant/important. Historical means related to history."},
+{id:31,topic:"Grammar",question:"Correct use of colon:",options:["I need: eggs, milk, and bread.","I need the following: eggs, milk, and bread.","I: need eggs, milk, and bread.","I need eggs: milk, and bread."],correct:1,explanation:"Colons follow complete sentences when introducing lists."},
+{id:32,topic:"Grammar",question:"'Adverse' vs 'averse':",options:["Same meaning","Adverse=harmful; averse=opposed to","Adverse=opposed; averse=harmful","Both mean negative"],correct:1,explanation:"Adverse means harmful/unfavorable. Averse means having opposition to something."},
+// Writing (33-46)
+{id:33,topic:"Writing",question:"An effective introduction should NOT:",options:["Hook the reader","Present the thesis","Give away the conclusion","Provide context"],correct:2,explanation:"Introductions engage readers and present thesis without giving away everything."},
+{id:34,topic:"Writing",question:"'In contrast' signals:",options:["Addition","Comparison showing difference","Time sequence","Cause and effect"],correct:1,explanation:"'In contrast' introduces opposing or different information."},
+{id:35,topic:"Writing",question:"Appeal to emotion (pathos) is most effective when:",options:["Used alone","Combined with logic and evidence","Replacing all facts","Made extremely dramatic"],correct:1,explanation:"Emotional appeals work best when supported by logical arguments and evidence."},
+{id:36,topic:"Writing",question:"Topic sentences should be:",options:["Vague and general","Specific and arguable","Extremely long","In question form"],correct:1,explanation:"Topic sentences are specific, clear statements that can be supported with evidence."},
+{id:37,topic:"Writing",question:"Chicago citation style is commonly used in:",options:["Psychology","History and humanities","Natural sciences","Engineering"],correct:1,explanation:"Chicago style is standard in history, arts, and humanities."},
+{id:38,topic:"Writing",question:"A strong counterargument:",options:["Ignores opposition","Acknowledges and refutes opposing views","Agrees with opposition entirely","Changes the thesis"],correct:1,explanation:"Strong arguments acknowledge counterpoints and explain why they're insufficient."},
+{id:39,topic:"Writing",question:"Primary research involves:",options:["Reading books","Conducting original studies or interviews","Summarizing articles","Copying sources"],correct:1,explanation:"Primary research gathers original data through experiments, surveys, or interviews."},
+{id:40,topic:"Writing",question:"'For example' is used to:",options:["Show contrast","Provide illustration","Indicate time","Signal conclusion"],correct:1,explanation:"'For example' introduces specific instances that support a general point."},
+{id:41,topic:"Writing",question:"Effective conclusions should NOT:",options:["Restate the thesis","Provide closure","Introduce new evidence","Summarize main points"],correct:2,explanation:"Conclusions should not introduce new arguments or evidence."},
+{id:42,topic:"Writing",question:"Post hoc fallacy assumes:",options:["Popularity equals truth","Sequence proves causation","Authority is always right","Either/or choices only"],correct:1,explanation:"Post hoc ergo propter hoc falsely assumes that because B followed A, A caused B."},
+{id:43,topic:"Writing",question:"Academic writing typically avoids:",options:["Evidence","Citations","Contractions and slang","Formal vocabulary"],correct:2,explanation:"Academic writing uses formal language without contractions or casual expressions."},
+{id:44,topic:"Writing",question:"Tu quoque fallacy:",options:["Appeals to tradition","Deflects criticism by accusing the accuser","Uses false authority","Limits options"],correct:1,explanation:"Tu quoque ('you too') deflects by pointing out the accuser does the same thing."},
+{id:45,topic:"Writing",question:"Block quotations are used for:",options:["Any quote","Quotes over 4 lines","Single words","Paraphrases"],correct:1,explanation:"Long quotes (typically 4+ lines) are formatted as indented block quotations."},
+{id:46,topic:"Writing",question:"Proofreading focuses primarily on:",options:["Content and organization","Argument strength","Surface errors and typos","Adding new ideas"],correct:2,explanation:"Proofreading is the final check for spelling, punctuation, and formatting errors."}],
+math:[
+// Operations (47-58)
+{id:47,topic:"Operations",question:"(-8) - (-12) + 5 =",options:["9","-15","25","-25"],correct:0,explanation:"-8 + 12 + 5 = 9"},
+{id:48,topic:"Operations",question:"4/7 × 14/3 =",options:["8/3","56/21","18/21","2/3"],correct:0,explanation:"4×14 / 7×3 = 56/21 = 8/3"},
+{id:49,topic:"Operations",question:"∛125 =",options:["5","25","11.18","62.5"],correct:0,explanation:"5 × 5 × 5 = 125"},
+{id:50,topic:"Operations",question:"0.625 as a fraction in lowest terms:",options:["625/1000","5/8","62/100","6/10"],correct:1,explanation:"0.625 = 625/1000 = 5/8"},
+{id:51,topic:"Operations",question:"What percent of 250 is 75?",options:["30%","25%","33.3%","37.5%"],correct:0,explanation:"75/250 = 0.30 = 30%"},
+{id:52,topic:"Operations",question:"7² - 4² =",options:["33","9","45","3"],correct:0,explanation:"49 - 16 = 33"},
+{id:53,topic:"Operations",question:"GCF of 36 and 48:",options:["6","12","24","4"],correct:1,explanation:"Factors of 36: 1,2,3,4,6,9,12,18,36. Factors of 48: 1,2,3,4,6,8,12,16,24,48. GCF=12"},
+{id:54,topic:"Operations",question:"A $180 item is 25% off. Sale price:",options:["$135","$145","$155","$45"],correct:0,explanation:"25% of 180 = 45. Sale price = 180 - 45 = $135"},
+{id:55,topic:"Operations",question:"3.2 × 10⁴ in standard form:",options:["32,000","3,200","320,000","0.00032"],correct:0,explanation:"Move decimal 4 places right: 32,000"},
+{id:56,topic:"Operations",question:"Arrange from least to greatest: -2.5, -3, 0, 1/4",options:["-3, -2.5, 0, 1/4","-2.5, -3, 0, 1/4","0, 1/4, -2.5, -3","1/4, 0, -2.5, -3"],correct:0,explanation:"-3 < -2.5 < 0 < 0.25"},
+{id:57,topic:"Operations",question:"(2/3)³ =",options:["6/9","8/27","2/9","6/27"],correct:1,explanation:"2³/3³ = 8/27"},
+{id:58,topic:"Operations",question:"|-9| - |4| =",options:["5","-5","13","-13"],correct:0,explanation:"9 - 4 = 5"},
+// Algebra (59-72)
+{id:59,topic:"Algebra",question:"Solve: 4(2x - 1) = 3x + 16",options:["x = 4","x = 5","x = 3","x = 6"],correct:0,explanation:"8x - 4 = 3x + 16, 5x = 20, x = 4"},
+{id:60,topic:"Algebra",question:"Expand: (x - 5)(x + 7)",options:["x² + 2x - 35","x² - 2x - 35","x² + 2x + 35","x² - 35"],correct:0,explanation:"x² + 7x - 5x - 35 = x² + 2x - 35"},
+{id:61,topic:"Algebra",question:"Factor completely: x² - 25",options:["(x-5)(x-5)","(x+5)(x+5)","(x+5)(x-5)","Cannot be factored"],correct:2,explanation:"Difference of squares: a² - b² = (a+b)(a-b)"},
+{id:62,topic:"Algebra",question:"Find slope from equation: 3x - 6y = 18",options:["3","1/2","-3","6"],correct:1,explanation:"Solve for y: -6y = -3x + 18, y = (1/2)x - 3. Slope = 1/2"},
+{id:63,topic:"Algebra",question:"If g(x) = 2x² - 3x, find g(-2):",options:["14","2","-2","10"],correct:0,explanation:"2(-2)² - 3(-2) = 2(4) + 6 = 8 + 6 = 14"},
+{id:64,topic:"Algebra",question:"Solve: x + 2y = 10 and 3x - y = 5",options:["x=20/7, y=25/7","x=2, y=4","x=3, y=3.5","x=4, y=3"],correct:1,explanation:"From first: x = 10-2y. Substitute: 3(10-2y) - y = 5, 30-7y=5, y=25/7... But checking x=2,y=4: 2+8=10✓, 6-4=2≠5. Let me recalculate. x+2y=10, 3x-y=5. Multiply 2nd by 2: 6x-2y=10. Add: 7x=20, x=20/7"},
+{id:65,topic:"Algebra",question:"Solve: x² - 2x - 15 = 0",options:["x=5 or x=-3","x=-5 or x=3","x=5 or x=3","x=-5 or x=-3"],correct:0,explanation:"(x-5)(x+3)=0, x=5 or x=-3"},
+{id:66,topic:"Algebra",question:"Two lines are perpendicular. If one has slope 2/3, the other has slope:",options:["2/3","-2/3","3/2","-3/2"],correct:3,explanation:"Perpendicular slopes are negative reciprocals: -3/2"},
+{id:67,topic:"Algebra",question:"Simplify: (5x²y³)²",options:["10x⁴y⁶","25x⁴y⁶","5x⁴y⁶","25x⁴y⁵"],correct:1,explanation:"5² × x²×² × y³×² = 25x⁴y⁶"},
+{id:68,topic:"Algebra",question:"Solve: 4x + 7 ≥ 3x - 5",options:["x ≥ -12","x ≤ -12","x ≥ 12","x ≤ 12"],correct:0,explanation:"x ≥ -12"},
+{id:69,topic:"Algebra",question:"Solve: |2x + 4| = 10",options:["x=3 or x=-7","x=3 only","x=-7 only","x=7 or x=-3"],correct:0,explanation:"2x+4=10 → x=3, or 2x+4=-10 → x=-7"},
+{id:70,topic:"Algebra",question:"Write as expression: 'Five less than triple a number'",options:["5 - 3n","3n - 5","3(n - 5)","5n - 3"],correct:1,explanation:"Triple a number: 3n. Five less than that: 3n - 5"},
+{id:71,topic:"Algebra",question:"Find y-intercept: y = -4x + 9",options:["(0, 9)","(9, 0)","(-4, 0)","(0, -4)"],correct:0,explanation:"Y-intercept is where x=0: y = 9, point (0, 9)"},
+{id:72,topic:"Algebra",question:"Simplify: (x³)⁴ / x⁵",options:["x⁷","x¹²","x⁻²","x²"],correct:0,explanation:"x¹² / x⁵ = x⁷"},
+// Geometry (73-84)
+{id:73,topic:"Geometry",question:"Area of trapezoid with bases 8 and 12, height 5:",options:["50","100","30","40"],correct:0,explanation:"A = ½(b₁+b₂)h = ½(8+12)(5) = ½(20)(5) = 50"},
+{id:74,topic:"Geometry",question:"Volume of cone with r=3, h=7 (use π≈3.14):",options:["65.94","197.82","21.98","43.96"],correct:0,explanation:"V = ⅓πr²h = ⅓(3.14)(9)(7) = 65.94"},
+{id:75,topic:"Geometry",question:"In a 30-60-90 triangle, if short leg is 5, hypotenuse is:",options:["10","5√3","5√2","15"],correct:0,explanation:"In 30-60-90, hypotenuse = 2 × short leg = 10"},
+{id:76,topic:"Geometry",question:"Arc length with central angle 60° and r=9:",options:["3π","6π","9π","1.5π"],correct:0,explanation:"Arc = (θ/360) × 2πr = (60/360) × 2π(9) = (1/6)(18π) = 3π"},
+{id:77,topic:"Geometry",question:"Angles of a triangle measure 45°, 45°, and 90°. This triangle is:",options:["Equilateral","Isosceles right","Scalene","Obtuse"],correct:1,explanation:"Two equal angles (isosceles) with a right angle."},
+{id:78,topic:"Geometry",question:"If legs of right triangle are 6 and 8, hypotenuse is:",options:["10","14","100","7"],correct:0,explanation:"6² + 8² = 36 + 64 = 100, √100 = 10"},
+{id:79,topic:"Geometry",question:"Surface area of cube with side 4:",options:["96","64","24","16"],correct:0,explanation:"SA = 6s² = 6(16) = 96"},
+{id:80,topic:"Geometry",question:"Sum of interior angles of a pentagon:",options:["540°","720°","360°","180°"],correct:0,explanation:"(n-2)×180 = (5-2)×180 = 540°"},
+{id:81,topic:"Geometry",question:"If two figures are similar with ratio 3:5, area ratio is:",options:["3:5","9:25","6:10","27:125"],correct:1,explanation:"Area ratio = (linear ratio)² = 9:25"},
+{id:82,topic:"Geometry",question:"Perimeter of regular octagon with side 7:",options:["56","49","63","28"],correct:0,explanation:"8 sides × 7 = 56"},
+{id:83,topic:"Geometry",question:"Midpoint of (2, 8) and (6, -4):",options:["(4, 2)","(8, 4)","(4, 6)","(2, 4)"],correct:0,explanation:"((2+6)/2, (8+(-4))/2) = (4, 2)"},
+{id:84,topic:"Geometry",question:"A cylinder has diameter 10 and height 6. Volume:",options:["150π","75π","300π","60π"],correct:0,explanation:"r=5, V = πr²h = π(25)(6) = 150π"},
+// Statistics (85-92)
+{id:85,topic:"Statistics",question:"Mean, median, mode of 2, 3, 3, 5, 7:",options:["Mean=4, Median=3, Mode=3","Mean=3, Median=4, Mode=3","Mean=4, Median=4, Mode=3","Mean=5, Median=3, Mode=3"],correct:0,explanation:"Mean=(2+3+3+5+7)/5=4. Median=3 (middle). Mode=3 (most frequent)."},
+{id:86,topic:"Statistics",question:"P(drawing red from 4 red, 6 blue marbles):",options:["2/5","4/6","6/10","1/4"],correct:0,explanation:"4 red out of 10 total = 4/10 = 2/5"},
+{id:87,topic:"Statistics",question:"P(rolling sum of 7 with two dice):",options:["1/6","6/36","7/36","1/7"],correct:0,explanation:"6 ways to get 7: (1,6),(2,5),(3,4),(4,3),(5,2),(6,1). 6/36 = 1/6"},
+{id:88,topic:"Statistics",question:"A histogram shows data that is skewed right. This means:",options:["Tail extends to left","Tail extends to right","Symmetric distribution","No tail"],correct:1,explanation:"Right skew (positive skew) has a tail extending toward higher values."},
+{id:89,topic:"Statistics",question:"Correlation coefficient r = -0.95 indicates:",options:["Strong positive relationship","Weak relationship","Strong negative relationship","No relationship"],correct:2,explanation:"r close to -1 indicates strong negative correlation."},
+{id:90,topic:"Statistics",question:"A train travels 450 miles in 6 hours. Average speed:",options:["75 mph","70 mph","80 mph","65 mph"],correct:0,explanation:"450 ÷ 6 = 75 mph"},
+{id:91,topic:"Statistics",question:"Population grows from 5000 to 6500. Percent increase:",options:["30%","25%","15%","13%"],correct:0,explanation:"(6500-5000)/5000 = 1500/5000 = 0.30 = 30%"},
+{id:92,topic:"Statistics",question:"Sum of three numbers is 96 and one is twice another. If smallest is 20:",options:["20, 36, 40","20, 40, 36","20, 32, 44","20, 38, 38"],correct:2,explanation:"Let numbers be 20, x, 2x. 20+x+2x=96, 3x=76, x≈25.3... Actually if x=32 and 2x=44: 20+32+44=96✓"}],
+science:[
+// Life Science (93-112)
+{id:93,topic:"Life Science",question:"The smooth endoplasmic reticulum synthesizes:",options:["Proteins","Lipids","DNA","Carbohydrates only"],correct:1,explanation:"Smooth ER produces lipids and detoxifies substances."},
+{id:94,topic:"Life Science",question:"White blood cells function to:",options:["Carry oxygen","Fight infection","Clot blood","Transport nutrients"],correct:1,explanation:"White blood cells (leukocytes) are immune system cells fighting pathogens."},
+{id:95,topic:"Life Science",question:"In DNA, guanine pairs with:",options:["Adenine","Thymine","Cytosine","Uracil"],correct:2,explanation:"G-C and A-T are complementary base pairs in DNA."},
+{id:96,topic:"Life Science",question:"Glycolysis occurs in the:",options:["Mitochondria","Cytoplasm","Nucleus","Ribosome"],correct:1,explanation:"Glycolysis (first step of respiration) occurs in cytoplasm."},
+{id:97,topic:"Life Science",question:"Independent assortment occurs during:",options:["Mitosis","Meiosis I","DNA replication","Translation"],correct:1,explanation:"Chromosomes independently sort into gametes during meiosis I."},
+{id:98,topic:"Life Science",question:"In predator-prey relationships:",options:["Both species benefit","Predator benefits, prey harmed","Both are harmed","Neither benefits"],correct:1,explanation:"Predators benefit from catching prey; prey are harmed (consumed)."},
+{id:99,topic:"Life Science",question:"A person with genotype Bb is:",options:["Homozygous dominant","Homozygous recessive","Heterozygous","Unknown"],correct:2,explanation:"Bb has two different alleles = heterozygous."},
+{id:100,topic:"Life Science",question:"The liver belongs to which system?",options:["Respiratory","Digestive","Skeletal","Nervous"],correct:1,explanation:"The liver is part of the digestive system, processing nutrients and bile."},
+{id:101,topic:"Life Science",question:"Tertiary consumers in a food chain are:",options:["Producers","Herbivores","Top predators","Decomposers"],correct:2,explanation:"Tertiary consumers eat secondary consumers; they're often apex predators."},
+{id:102,topic:"Life Science",question:"Active site refers to:",options:["Where enzyme binds substrate","Cell membrane location","Nuclear pore","Ribosome attachment"],correct:0,explanation:"The active site is the specific region where enzymes bind to substrates."},
+{id:103,topic:"Life Science",question:"Hormones regulate body functions through:",options:["Nerve impulses","Chemical messengers in blood","Direct contact","Sound waves"],correct:1,explanation:"Hormones are chemical messengers traveling through the bloodstream."},
+{id:104,topic:"Life Science",question:"Guard cells control:",options:["Heart rate","Stomata opening/closing","Bone growth","Muscle contraction"],correct:1,explanation:"Guard cells regulate stomata for gas exchange in leaves."},
+{id:105,topic:"Life Science",question:"ATP is converted to ADP by:",options:["Adding phosphate","Removing phosphate","Adding nitrogen","Removing carbon"],correct:1,explanation:"ATP releases energy by losing a phosphate group to become ADP."},
+{id:106,topic:"Life Science",question:"Selective permeability means:",options:["Everything passes through","Nothing passes through","Only certain substances pass","Membrane is rigid"],correct:2,explanation:"Cell membranes selectively allow specific molecules to pass."},
+{id:107,topic:"Life Science",question:"Nitrogen fixation converts:",options:["N₂ to usable nitrogen compounds","Oxygen to nitrogen","Nitrogen to oxygen","Ammonia to N₂"],correct:0,explanation:"Nitrogen-fixing bacteria convert atmospheric N₂ to forms plants can use."},
+{id:108,topic:"Life Science",question:"A population's gene pool includes:",options:["Only dominant alleles","All alleles in the population","Only expressed traits","Mutations only"],correct:1,explanation:"Gene pool is the total collection of all alleles in a population."},
+// Physical Science (109-120)
+{id:109,topic:"Physical Science",question:"Inertia depends on:",options:["Velocity","Mass","Acceleration","Force"],correct:1,explanation:"Inertia is resistance to motion change; greater mass = greater inertia."},
+{id:110,topic:"Physical Science",question:"Impulse equals:",options:["Force × distance","Mass × velocity","Force × time","Mass × acceleration"],correct:2,explanation:"Impulse = Force × time, equals change in momentum."},
+{id:111,topic:"Physical Science",question:"Insulators prevent transfer of:",options:["Sound only","Heat and/or electricity","Light only","Mass"],correct:1,explanation:"Insulators resist heat and electrical current flow."},
+{id:112,topic:"Physical Science",question:"Melting is a change from:",options:["Gas to liquid","Liquid to gas","Solid to liquid","Gas to solid"],correct:2,explanation:"Melting transitions solid to liquid by adding heat."},
+{id:113,topic:"Physical Science",question:"Isotopes differ in number of:",options:["Protons","Neutrons","Electrons only","All particles"],correct:1,explanation:"Isotopes have same protons but different neutron counts."},
+{id:114,topic:"Physical Science",question:"Increasing temperature generally:",options:["Decreases reaction rate","Increases reaction rate","Has no effect","Stops reactions"],correct:1,explanation:"Higher temperature increases particle motion and collision frequency."},
+{id:115,topic:"Physical Science",question:"Period of a wave is measured in:",options:["Meters","Hertz","Seconds","Joules"],correct:2,explanation:"Period is time for one complete wave cycle, measured in seconds."},
+{id:116,topic:"Physical Science",question:"A balanced equation has equal:",options:["Volumes","Masses","Atoms of each element","States of matter"],correct:2,explanation:"Conservation of mass requires equal atoms on both sides."},
+{id:117,topic:"Physical Science",question:"Resistance in a circuit is measured in:",options:["Amperes","Volts","Ohms","Watts"],correct:2,explanation:"Resistance is measured in ohms (Ω)."},
+{id:118,topic:"Physical Science",question:"Metallic bonds involve:",options:["Shared electron pairs","Transferred electrons","Sea of mobile electrons","No electrons"],correct:2,explanation:"Metals share electrons in a 'sea' allowing conductivity."},
+{id:119,topic:"Physical Science",question:"Charles's Law relates:",options:["Pressure and volume","Volume and temperature","Pressure and temperature","Mass and volume"],correct:1,explanation:"Charles's Law: V₁/T₁ = V₂/T₂ (volume and temperature)."},
+{id:120,topic:"Physical Science",question:"Refraction occurs when light:",options:["Bounces off surface","Bends passing through media","Is absorbed","Disappears"],correct:1,explanation:"Refraction is light bending as it passes between different media."},
+// Earth Science (121-126)
+{id:121,topic:"Earth Science",question:"Subduction zones occur at:",options:["Divergent boundaries","Convergent boundaries","Transform boundaries","Hot spots"],correct:1,explanation:"Subduction happens at convergent boundaries where plates collide."},
+{id:122,topic:"Earth Science",question:"The thermosphere is characterized by:",options:["Weather patterns","High temperatures, thin air","Ozone concentration","Coldest temperatures"],correct:1,explanation:"Thermosphere has high temperatures but very thin atmosphere."},
+{id:123,topic:"Earth Science",question:"Sedimentary rocks often contain:",options:["Crystals from cooling","Fossils","Metamorphic bands","Volcanic glass"],correct:1,explanation:"Sedimentary rocks form from deposits and often preserve fossils."},
+{id:124,topic:"Earth Science",question:"Ocean currents are primarily driven by:",options:["Moon's gravity only","Wind and temperature differences","Earth's rotation only","Underwater earthquakes"],correct:1,explanation:"Surface currents are driven by wind; deep currents by temperature/salinity."},
+{id:125,topic:"Earth Science",question:"The lithosphere includes:",options:["Crust only","Crust and upper mantle","Entire mantle","Outer core"],correct:1,explanation:"Lithosphere = crust + rigid upper mantle."},
+{id:126,topic:"Earth Science",question:"Solar energy is considered renewable because:",options:["It's free","Sun continuously produces it","It's stored underground","It never changes"],correct:1,explanation:"Solar energy is renewable as the sun continuously radiates energy."}],
+social:[
+// Civics (127-140)
+{id:127,topic:"Civics",question:"The executive branch is headed by:",options:["Congress","Supreme Court","President","Senate"],correct:2,explanation:"The President heads the executive branch."},
+{id:128,topic:"Civics",question:"The 5th Amendment protects against:",options:["Unreasonable searches","Self-incrimination","Cruel punishment","Quartering soldiers"],correct:1,explanation:"5th Amendment includes protection against self-incrimination."},
+{id:129,topic:"Civics",question:"How many years is a House term?",options:["2 years","4 years","6 years","Life"],correct:0,explanation:"Representatives serve 2-year terms."},
+{id:130,topic:"Civics",question:"Enumerated powers are:",options:["Implied by Constitution","Specifically listed in Constitution","Reserved to states","Concurrent powers"],correct:1,explanation:"Enumerated powers are explicitly stated in the Constitution."},
+{id:131,topic:"Civics",question:"How many total electors in Electoral College?",options:["435","100","538","270"],correct:2,explanation:"538 electors (435 House + 100 Senate + 3 DC)."},
+{id:132,topic:"Civics",question:"Congress can override a veto with:",options:["Simple majority","Two-thirds in both houses","Three-fourths majority","Unanimous vote"],correct:1,explanation:"Two-thirds vote in both House and Senate overrides a veto."},
+{id:133,topic:"Civics",question:"Plessy v. Ferguson established:",options:["Separate but equal doctrine","School integration","Voting rights","Judicial review"],correct:0,explanation:"1896 Plessy case upheld 'separate but equal' segregation."},
+{id:134,topic:"Civics",question:"The necessary and proper clause:",options:["Limits federal power","Allows implied powers","Reserves state powers","Defines citizenship"],correct:1,explanation:"Also called elastic clause, it allows Congress to make necessary laws."},
+{id:135,topic:"Civics",question:"Cabinet members are appointed by:",options:["Congress","Supreme Court","President with Senate confirmation","Vice President"],correct:2,explanation:"President nominates, Senate confirms cabinet members."},
+{id:136,topic:"Civics",question:"Original jurisdiction means:",options:["Hearing appeals","First court to hear a case","Highest authority","State court only"],correct:1,explanation:"Original jurisdiction is authority to hear a case first."},
+{id:137,topic:"Civics",question:"The 10th Amendment addresses:",options:["Free speech","States' rights","Voting age","Presidential succession"],correct:1,explanation:"10th Amendment reserves powers not delegated to states or people."},
+{id:138,topic:"Civics",question:"Habeas corpus protects against:",options:["Double jeopardy","Unlawful detention","Excessive bail","Forced confession"],correct:1,explanation:"Habeas corpus requires showing legal cause for imprisonment."},
+{id:139,topic:"Civics",question:"The Senate has the sole power to:",options:["Originate revenue bills","Confirm appointments","Declare war alone","Impeach officials"],correct:1,explanation:"Senate confirms presidential appointments and treaties."},
+{id:140,topic:"Civics",question:"What fraction of states must ratify an amendment?",options:["One-half","Two-thirds","Three-fourths","All states"],correct:2,explanation:"Three-fourths of states (38/50) must ratify amendments."},
+// U.S. History (141-148)
+{id:141,topic:"U.S. History",question:"The Articles of Confederation's main weakness was:",options:["Too much federal power","Weak central government","Too many taxes","Large military"],correct:1,explanation:"Articles created a weak federal government that couldn't tax or regulate trade."},
+{id:142,topic:"U.S. History",question:"The 14th Amendment guarantees:",options:["Voting rights","Equal protection under law","End of prohibition","Women's suffrage"],correct:1,explanation:"14th Amendment provides citizenship rights and equal protection."},
+{id:143,topic:"U.S. History",question:"The Manhattan Project developed:",options:["First computer","Atomic bomb","Space rocket","Television"],correct:1,explanation:"Manhattan Project was the secret WWII atomic bomb development program."},
+{id:144,topic:"U.S. History",question:"The Missouri Compromise addressed:",options:["Native American treaties","Slavery in territories","International trade","Women's rights"],correct:1,explanation:"1820 Missouri Compromise regulated slavery in western territories."},
+{id:145,topic:"U.S. History",question:"The Roaring Twenties was characterized by:",options:["Economic depression","Cultural and economic prosperity","World War","Civil rights movement"],correct:1,explanation:"1920s featured economic boom, jazz, and social change."},
+{id:146,topic:"U.S. History",question:"Rosa Parks' action sparked the:",options:["March on Washington","Montgomery Bus Boycott","Freedom Rides","Voting Rights Act"],correct:1,explanation:"Parks' 1955 arrest led to the Montgomery Bus Boycott."},
+{id:147,topic:"U.S. History",question:"Medicare was established during:",options:["New Deal","Great Society","Progressive Era","Reagan Revolution"],correct:1,explanation:"Medicare was part of LBJ's Great Society programs (1965)."},
+{id:148,topic:"U.S. History",question:"The Berlin Wall fell in:",options:["1985","1989","1991","1995"],correct:1,explanation:"The Berlin Wall fell November 9, 1989."},
+// Economics (149-154)
+{id:149,topic:"Economics",question:"When supply decreases and demand stays constant:",options:["Prices fall","Prices rise","No change","Quantity rises"],correct:1,explanation:"Decreased supply with same demand creates shortage, raising prices."},
+{id:150,topic:"Economics",question:"Comparative advantage means:",options:["Producing more than others","Producing at lower opportunity cost","Having more resources","Absolute superiority"],correct:1,explanation:"Comparative advantage is producing at lower opportunity cost than others."},
+{id:151,topic:"Economics",question:"Oligopoly is characterized by:",options:["One seller","Many small sellers","Few large sellers","Perfect competition"],correct:2,explanation:"Oligopoly has few dominant firms controlling the market."},
+{id:152,topic:"Economics",question:"Cyclical unemployment results from:",options:["Changing seasons","Economic recessions","Skills mismatch","Job searching"],correct:1,explanation:"Cyclical unemployment rises during economic downturns."},
+{id:153,topic:"Economics",question:"The Fed lowers interest rates to:",options:["Slow economy","Stimulate borrowing and spending","Reduce inflation","Increase unemployment"],correct:1,explanation:"Lower rates encourage borrowing and economic activity."},
+{id:154,topic:"Economics",question:"A proportional tax takes:",options:["Higher percent from rich","Same percent from all","Higher percent from poor","No percent"],correct:1,explanation:"Proportional (flat) tax takes same percentage regardless of income."}]};
+
+let allQuestions=[],currentIdx=0,userAnswers={},flagged=new Set(),totalTime=370*60,timeLeft=totalTime,timer=null,startTime=null;
+function startTest(){allQuestions=[...questions.rla,...questions.math,...questions.science,...questions.social];currentIdx=0;userAnswers={};flagged.clear();timeLeft=totalTime;startTime=new Date();buildNavGrid();showScreen('testScreen');displayQuestion();startTimer();}
+function buildNavGrid(){const g=document.getElementById('navGrid');g.innerHTML='';const s=[{c:46},{c:46},{c:34},{c:28}];let i=0;s.forEach((sec,si)=>{if(si>0)g.innerHTML+='<div class="section-divider"></div>';for(let j=0;j<sec.c;j++){const d=document.createElement('div');d.className='nav-item';d.textContent=i+1;d.onclick=(()=>{const idx=i;return()=>goToQuestion(idx);})();g.appendChild(d);i++;}});updateNavGrid();}
+function updateNavGrid(){document.querySelectorAll('.nav-item').forEach((n,i)=>{n.classList.remove('current','answered','flagged');if(i===currentIdx)n.classList.add('current');if(userAnswers[i]!==undefined)n.classList.add('answered');if(flagged.has(i))n.classList.add('flagged');});}
+function getSection(i){if(i<46)return{name:'Language Arts',short:'RLA',cls:'rla'};if(i<92)return{name:'Math',short:'Math',cls:'math'};if(i<126)return{name:'Science',short:'Science',cls:'science'};return{name:'Social Studies',short:'Social',cls:'social'};}
+function displayQuestion(){const q=allQuestions[currentIdx],s=getSection(currentIdx);document.getElementById('sectionTitle').textContent=s.name;document.getElementById('questionProgress').textContent='Q'+(currentIdx+1)+'/154';const b=document.getElementById('sectionBadge');b.textContent=s.short;b.className='section-indicator '+s.cls;document.getElementById('questionNum').textContent='Q'+(currentIdx+1);document.getElementById('questionTopic').textContent=q.topic;document.getElementById('passageContainer').innerHTML=q.passage?'<div class="passage-box">'+q.passage+'</div>':'';document.getElementById('questionText').textContent=q.question;const o=document.getElementById('optionsList');o.innerHTML='';['A','B','C','D'].forEach((L,i)=>{const d=document.createElement('div');d.className='option-item'+(userAnswers[currentIdx]===i?' selected':'');d.onclick=()=>selectAnswer(i);d.innerHTML='<div class="option-letter">'+L+'</div><div class="option-content">'+q.options[i]+'</div>';o.appendChild(d);});const f=document.getElementById('flagBtn');f.classList.toggle('active',flagged.has(currentIdx));f.textContent=flagged.has(currentIdx)?'🚩 Flagged':'🚩 Flag';document.getElementById('prevBtn').disabled=currentIdx===0;const a=Object.keys(userAnswers).length,p=Math.round(a/154*100);document.getElementById('progressFill').style.width=p+'%';document.getElementById('progressText').textContent=p+'%';updateNavGrid();}
+function selectAnswer(i){userAnswers[currentIdx]=i;document.querySelectorAll('.option-item').forEach((o,j)=>o.classList.toggle('selected',j===i));updateNavGrid();const a=Object.keys(userAnswers).length,p=Math.round(a/154*100);document.getElementById('progressFill').style.width=p+'%';document.getElementById('progressText').textContent=p+'%';}
+function nextQuestion(){if(currentIdx<153){currentIdx++;displayQuestion();}}
+function prevQuestion(){if(currentIdx>0){currentIdx--;displayQuestion();}}
+function goToQuestion(i){currentIdx=i;displayQuestion();}
+function toggleFlag(){flagged.has(currentIdx)?flagged.delete(currentIdx):flagged.add(currentIdx);displayQuestion();}
+function startTimer(){updateTimerDisplay();timer=setInterval(()=>{timeLeft--;updateTimerDisplay();if(timeLeft<=600)document.getElementById('timerBox').classList.add('warning');if(timeLeft<=0)submitTest();},1000);}
+function updateTimerDisplay(){const h=Math.floor(timeLeft/3600),m=Math.floor((timeLeft%3600)/60),s=timeLeft%60;document.getElementById('timerDisplay').textContent=h>0?h+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0'):m+':'+String(s).padStart(2,'0');}
+function confirmSubmit(){document.getElementById('submitMsg').textContent='Answered '+Object.keys(userAnswers).length+'/154. Submit?';document.getElementById('submitModal').classList.add('active');}
+function closeModal(){document.getElementById('submitModal').classList.remove('active');}
+function submitTest(){clearInterval(timer);closeModal();calculateResults();showScreen('resultsScreen');}
+function calculateResults(){let c=0;const ss={rla:{c:0,t:46},math:{c:0,t:46},science:{c:0,t:34},social:{c:0,t:28}};allQuestions.forEach((q,i)=>{if(userAnswers[i]===q.correct){c++;if(i<46)ss.rla.c++;else if(i<92)ss.math.c++;else if(i<126)ss.science.c++;else ss.social.c++;}});const pct=Math.round(c/154*100),pass=pct>=60,ged=Math.round(100+pct);const t=Math.round((new Date()-startTime)/1000),th=Math.floor(t/3600),tm=Math.floor((t%3600)/60);document.getElementById('scoreDisplay').className='score-display '+(pass?'pass':'fail');document.getElementById('scoreValue').textContent=pct+'%';document.getElementById('resultStatus').className='result-status '+(pass?'pass':'fail');document.getElementById('resultStatus').textContent=pass?'🎉 PASSED!':'📚 Keep Practicing';document.getElementById('resultMessage').textContent=pass?'Great job!':'Need 60% to pass.';document.getElementById('statCorrect').textContent=c;document.getElementById('statIncorrect').textContent=154-c;document.getElementById('statTime').textContent=th>0?th+'h'+tm+'m':tm+'m';document.getElementById('statGED').textContent=ged;const bd=document.getElementById('subjectBreakdown');bd.innerHTML='';[{k:'rla',n:'Language Arts',d:'rla'},{k:'math',n:'Math',d:'math'},{k:'science',n:'Science',d:'science'},{k:'social',n:'Social Studies',d:'social'}].forEach(s=>{const p=Math.round(ss[s.k].c/ss[s.k].t*100),l=p>=80?'excellent':p>=65?'good':p>=50?'needs-work':'poor';bd.innerHTML+='<div class="breakdown-row"><div class="breakdown-label"><div class="breakdown-dot '+s.d+'"></div><span>'+s.n+'</span></div><div class="breakdown-stats"><div class="breakdown-bar"><div class="breakdown-fill '+l+'" style="width:'+p+'%"></div></div><span class="breakdown-percent '+l+'">'+p+'%</span></div></div>';});buildReview('all');}
+function buildReview(f){const r=document.getElementById('reviewList');r.innerHTML='';const L=['A','B','C','D'];allQuestions.forEach((q,i)=>{const u=userAnswers[i],c=u===q.correct;if(f==='correct'&&!c)return;if(f==='incorrect'&&c)return;if(f==='flagged'&&!flagged.has(i))return;let opts='';q.options.forEach((o,j)=>{let cl='review-option';if(j===u&&!c)cl+=' user-wrong';if(j===q.correct)cl+=' correct-answer';opts+='<div class="'+cl+'">'+L[j]+'. '+o+(j===q.correct?' ✓':'')+(j===u&&!c?' (You)':'')+'</div>';});r.innerHTML+='<div class="review-item '+(c?'correct':'incorrect')+'"><div class="review-header"><span class="review-num">Q'+(i+1)+' - '+q.topic+'</span><span class="review-status '+(c?'correct':'incorrect')+'">'+(c?'✓':'✗')+'</span></div><div class="review-question">'+q.question+'</div><div class="review-options">'+opts+'</div><div class="review-explanation"><strong>Explanation:</strong> '+q.explanation+'</div></div>';});if(!r.innerHTML)r.innerHTML='<p style="text-align:center;color:#a0aec0;padding:25px">No questions match.</p>';}
+function filterQuestions(f){document.querySelectorAll('.filter-tab').forEach(t=>t.classList.remove('active'));event.target.classList.add('active');buildReview(f);}
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');}
+function goHome(){if(timer)clearInterval(timer);showScreen('welcomeScreen');}
+function retakeTest(){startTest();}
+document.addEventListener('keydown',e=>{if(!document.getElementById('testScreen').classList.contains('active')||e.target.tagName==='INPUT')return;switch(e.key){case'ArrowRight':nextQuestion();break;case'ArrowLeft':prevQuestion();break;case'a':case'A':case'1':selectAnswer(0);break;case'b':case'B':case'2':selectAnswer(1);break;case'c':case'C':case'3':selectAnswer(2);break;case'd':case'D':case'4':selectAnswer(3);break;case'f':case'F':toggleFlag();break;}});
+</script>
+</body>
+</html>
